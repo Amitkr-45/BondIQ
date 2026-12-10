@@ -1,0 +1,58 @@
+[
+  {
+    "model": "Persistence",
+    "status_counts": {
+      "OK": 32476,
+      "WARNING": 158,
+      "ABSTAIN": 4
+    },
+    "warning_counts": {
+      "STALE_PRICE": 132,
+      "LOW_MARKET_COVERAGE": 30,
+      "EXTREME_STALENESS": 19,
+      "STALENESS_LIMIT_EXCEEDED": 4
+    }
+  },
+  {
+    "model": "HistoricalBoost",
+    "status_counts": {
+      "OK": 32476,
+      "WARNING": 158,
+      "ABSTAIN": 4
+    },
+    "warning_counts": {
+      "STALE_PRICE": 132,
+      "LOW_MARKET_COVERAGE": 30,
+      "EXTREME_STALENESS": 19,
+      "STALENESS_LIMIT_EXCEEDED": 4
+    }
+  },
+  {
+    "model": "MarketPersistence",
+    "status_counts": {
+      "OK": 32476,
+      "WARNING": 158,
+      "ABSTAIN": 4
+    },
+    "warning_counts": {
+      "STALE_PRICE": 132,
+      "LOW_MARKET_COVERAGE": 30,
+      "EXTREME_STALENESS": 19,
+      "STALENESS_LIMIT_EXCEEDED": 4
+    }
+  },
+  {
+    "model": "MarketBoost",
+    "status_counts": {
+      "OK": 32476,
+      "WARNING": 158,
+      "ABSTAIN": 4
+    },
+    "warning_counts": {
+      "STALE_PRICE": 132,
+      "LOW_MARKET_COVERAGE": 30,
+      "EXTREME_STALENESS": 19,
+      "STALENESS_LIMIT_EXCEEDED": 4
+    }
+  }
+]

@@ -13,3 +13,6 @@ htmlcov/
 data/holdout_bonds.parquet
 
 .hypothesis/
+
+# Large reproducible evaluation output retained locally.
+results/holdout_evaluation/predictions.json

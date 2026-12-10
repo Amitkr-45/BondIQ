@@ -1,0 +1,23 @@
+{
+  "platform": "linux/arm64",
+  "docker_server_version": "29.10.1",
+  "python_version": "3.11.9",
+  "build_seconds": 84.41,
+  "offline_demo_seconds": 3.728,
+  "combined_seconds": 88.138,
+  "network_disabled_during_demo": true,
+  "tests_passed": 100,
+  "test_execution_seconds": 1.77,
+  "sample_request_count": 5,
+  "status_counts": {
+    "OK": 1,
+    "WARNING": 1,
+    "ABSTAIN": 3
+  },
+  "market_boost_cross_platform_example": {
+    "estimated_price": 104.483257767345,
+    "lower_bound": 99.266720172868,
+    "upper_bound": 109.699795361821
+  },
+  "linux_amd64_verified": false
+}

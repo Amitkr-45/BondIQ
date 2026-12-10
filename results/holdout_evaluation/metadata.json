@@ -1,0 +1,16 @@
+{
+  "frozen_commit": "098ce65cc2e387cba73e87099c8d00e6714ed48b",
+  "artifact_sha256": "65d20783df5812f670aa1a136ba73478c2b41b7224693a2d79c030192706e42e",
+  "development_sha256": "51bc8ae000a8a91748e7cefdb87681b65cf02943ecd78eda3305d2fc56c62fc6",
+  "holdout_sha256": "417264cdfa5ee341f829b0b951c49dbc5c453f62f658ac81f5f22343eced5dbc",
+  "evaluation_rows": 32638,
+  "evaluation_bonds": 74,
+  "default_model": "MarketPersistence",
+  "alpha": 0.1,
+  "quantiles": {
+    "Persistence": 0.9197006225585938,
+    "HistoricalBoost": 0.906129931740054,
+    "MarketPersistence": 0.907746098833441,
+    "MarketBoost": 0.8946288167953611
+  }
+}
