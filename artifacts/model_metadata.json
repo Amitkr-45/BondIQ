@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "train_end": "2018-01-01",
+  "calibration_end": "2022-01-01",
+  "alpha": 0.1,
+  "default_model": "MarketPersistence",
+  "min_market_bonds": 5,
+  "base_features": [
+    "lag_pr",
+    "lag_ytm",
+    "lag_credit_spread",
+    "lag_bond_maturity",
+    "lag_mod_dur",
+    "lag_convexity",
+    "lag_trade_count",
+    "log_lag_volume",
+    "lag_bond_age",
+    "log_lag_amount",
+    "days_since_trade",
+    "previous_price_change"
+  ],
+  "all_features": [
+    "lag_pr",
+    "lag_ytm",
+    "lag_credit_spread",
+    "lag_bond_maturity",
+    "lag_mod_dur",
+    "lag_convexity",
+    "lag_trade_count",
+    "log_lag_volume",
+    "lag_bond_age",
+    "log_lag_amount",
+    "days_since_trade",
+    "previous_price_change",
+    "market_log_move",
+    "market_sessions",
+    "market_coverage",
+    "market_price_change"
+  ],
+  "training_rows": 152158,
+  "calibration_rows": 87366,
+  "quantiles": {
+    "Persistence": 0.9197006225585938,
+    "HistoricalBoost": 0.906129931740054,
+    "MarketPersistence": 0.907746098833441,
+    "MarketBoost": 0.8946288167953611
+  },
+  "global_quantiles": {
+    "Persistence": 1.1863021850585938,
+    "HistoricalBoost": 1.1809937384394402,
+    "MarketPersistence": 1.1595001220703125,
+    "MarketBoost": 1.155510187412574
+  },
+  "data_sha256": "51bc8ae000a8a91748e7cefdb87681b65cf02943ecd78eda3305d2fc56c62fc6",
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  }
+}

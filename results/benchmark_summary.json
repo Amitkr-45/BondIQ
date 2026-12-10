@@ -1,0 +1,33 @@
+{
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "logical_cpus": 10,
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.9.1",
+    "omp_num_threads": "default"
+  },
+  "initialization_times_seconds": [
+    0.29444550001062453,
+    0.17138037492986768,
+    0.17797125002834946
+  ],
+  "peak_process_rss_mib": 538.53125,
+  "scaling": [
+    {
+      "model": "MarketPersistence",
+      "workload_multiplier": 10,
+      "runtime_multiplier": 5.30775552779236
+    },
+    {
+      "model": "MarketBoost",
+      "workload_multiplier": 10,
+      "runtime_multiplier": 4.958343829397644
+    }
+  ],
+  "dataset_rows": 336653,
+  "dataset_bytes": 10922159,
+  "artifact_bytes": 165231
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "cusip_id": "00077TAA2",
+    "valuation_date": "2022-02-07T00:00:00.000",
+    "previous_date": "2022-01-04T00:00:00.000",
+    "lag_pr": 105.800399780273,
+    "days_since_trade": 34.0,
+    "market_log_move": -0.027285132206,
+    "market_sessions": 22.0,
+    "market_coverage": 1.0,
+    "market_price_change": -2.847750597802,
+    "model": "MarketPersistence",
+    "estimated_price": 102.952649182471,
+    "lower_bound": 97.65962534744,
+    "upper_bound": 108.245673017503,
+    "nominal_coverage": 0.9,
+    "conformal_quantile": 0.907746098833,
+    "status": "WARNING",
+    "warnings": [
+      "STALE_PRICE"
+    ]
+  },
+  {
+    "cusip_id": "00077TAA2",
+    "valuation_date": "2022-02-01T00:00:00.000",
+    "previous_date": "2022-01-04T00:00:00.000",
+    "lag_pr": 105.800399780273,
+    "days_since_trade": 28.0,
+    "market_log_move": -0.019642341488,
+    "market_sessions": 18.0,
+    "market_coverage": 1.0,
+    "market_price_change": -2.057890523399,
+    "model": "MarketPersistence",
+    "estimated_price": 103.742509256875,
+    "lower_bound": 98.93916839467,
+    "upper_bound": 108.545850119079,
+    "nominal_coverage": 0.9,
+    "conformal_quantile": 0.907746098833,
+    "status": "OK",
+    "warnings": []
+  },
+  {
+    "cusip_id": "UNKNOWN_BOND",
+    "valuation_date": "2024-01-01T00:00:00.000",
+    "previous_date": null,
+    "lag_pr": null,
+    "days_since_trade": null,
+    "market_log_move": null,
+    "market_sessions": null,
+    "market_coverage": null,
+    "market_price_change": null,
+    "model": "MarketPersistence",
+    "estimated_price": null,
+    "lower_bound": null,
+    "upper_bound": null,
+    "nominal_coverage": 0.9,
+    "conformal_quantile": 0.907746098833,
+    "status": "ABSTAIN",
+    "warnings": [
+      "NO_HISTORY"
+    ]
+  },
+  {
+    "cusip_id": "00077TAA2",
+    "valuation_date": "2020-01-01T00:00:00.000",
+    "previous_date": "2019-11-27T00:00:00.000",
+    "lag_pr": 113.230003356934,
+    "days_since_trade": 35.0,
+    "market_log_move": 0.003377812309,
+    "market_sessions": 22.0,
+    "market_coverage": 1.0,
+    "market_price_change": 0.383116382446,
+    "model": "MarketPersistence",
+    "estimated_price": null,
+    "lower_bound": null,
+    "upper_bound": null,
+    "nominal_coverage": 0.9,
+    "conformal_quantile": 0.907746098833,
+    "status": "ABSTAIN",
+    "warnings": [
+      "BEFORE_CALIBRATION_CUTOFF",
+      "STALE_PRICE"
+    ]
+  },
+  {
+    "cusip_id": "00077TAA2",
+    "valuation_date": "2026-01-01T00:00:00.000",
+    "previous_date": "2022-05-10T00:00:00.000",
+    "lag_pr": 102.97029876709,
+    "days_since_trade": 1332.0,
+    "market_log_move": 0.039428305278,
+    "market_sessions": 879.0,
+    "market_coverage": 0.985426008969,
+    "market_price_change": 4.141045114391,
+    "model": "MarketPersistence",
+    "estimated_price": null,
+    "lower_bound": null,
+    "upper_bound": null,
+    "nominal_coverage": 0.9,
+    "conformal_quantile": 0.907746098833,
+    "status": "ABSTAIN",
+    "warnings": [
+      "BEYOND_REFERENCE_HISTORY",
+      "STALE_PRICE",
+      "EXTREME_STALENESS",
+      "STALENESS_LIMIT_EXCEEDED",
+      "POSSIBLY_MATURED"
+    ]
+  }
+]

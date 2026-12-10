@@ -1,0 +1,5 @@
+model,quantile,negative_point_estimates,negative_lower_bounds
+Persistence,0.9197006225585938,0,0
+HistoricalBoost,0.906129931740054,0,0
+MarketPersistence,0.907746098833441,0,0
+MarketBoost,0.8946288167953611,0,0
