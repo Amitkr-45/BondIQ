@@ -60,6 +60,8 @@ The primary >=30-day paired bond-bootstrap MAE difference is -0.40881, with 95% 
 
 A matched 500-bond masking experiment reduces 90-day interval width by 42.21% and Winkler score by 29.09% versus V1.
 
+The original V1 holdout informed V2 development, including the redesign for extreme staleness. Independent V2 evidence therefore uses a fresh, disjoint 1,000-bond holdout. Gaps of at least 30 days constitute approximately 0.67% of requests, motivating stratified evaluation rather than reliance on aggregate accuracy.
+
 ## 6. Performance and Scalability
 
 Environment: Apple ARM64, 10 logical CPUs, Python 3.11.9, NumPy 2.4.6, pandas 3.1.2, scikit-learn 1.9.1.
