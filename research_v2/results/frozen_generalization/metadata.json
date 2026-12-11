@@ -1,0 +1,21 @@
+{
+  "frozen_commit": "a99ca1bd039e182af055ad97c83d5ff9e95077e2",
+  "artifact_sha256": "65d20783df5812f670aa1a136ba73478c2b41b7224693a2d79c030192706e42e",
+  "research_sha256": "b1e6c8ef0be51338d5dc3d3a81713a0c9b372e29f38fc1ca05ccca72d05cb287",
+  "evaluation_rows": 644667,
+  "evaluation_bonds": 2000,
+  "reference_bonds": 500,
+  "common_served": 644542,
+  "chunk_size": 50000,
+  "initialization_seconds": 0.5346009579952806,
+  "model_execution_seconds": {
+    "Persistence": 2.73292500001844,
+    "HistoricalBoost": 3.12410675000865,
+    "MarketPersistence": 2.719122707960196,
+    "MarketBoost": 3.067271083011292
+  },
+  "training_performed": false,
+  "recalibration_performed": false,
+  "reserved_holdout_evaluated": false,
+  "elapsed_seconds": 14.020018000039272
+}

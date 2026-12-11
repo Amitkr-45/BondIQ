@@ -1,0 +1,33 @@
+         119176 function calls (118286 primitive calls) in 0.094 seconds
+
+   Ordered by: cumulative time
+   List reduced from 880 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.017    0.017    0.094    0.094 inference.py:69(value)
+        1    0.000    0.000    0.063    0.063 features.py:165(features)
+        1    0.000    0.000    0.047    0.047 merge.py:646(merge_asof)
+        1    0.000    0.000    0.046    0.046 merge.py:2386(get_result)
+        1    0.000    0.000    0.044    0.044 merge.py:1425(_get_join_info)
+        1    0.004    0.004    0.044    0.044 merge.py:2662(_get_join_indexers)
+        1    0.039    0.039    0.039    0.039 merge.py:2873(_factorize_keys)
+    20002    0.001    0.000    0.006    0.000 datetimelike.py:1833(__iter__)
+        1    0.000    0.000    0.005    0.005 features.py:63(_validate_identifiers)
+        4    0.004    0.001    0.004    0.001 datetimes.py:678(_iter_convert_chunk)
+        1    0.000    0.000    0.004    0.004 series.py:5021(map)
+        1    0.000    0.000    0.004    0.004 base.py:1052(_map_values)
+        1    0.000    0.000    0.004    0.004 base.py:2986(map)
+        1    0.001    0.001    0.003    0.003 algorithms.py:1929(map_array)
+    36/20    0.000    0.000    0.003    0.000 frame.py:4540(__setitem__)
+       10    0.000    0.000    0.003    0.000 managers.py:817(reindex_indexer)
+    42/36    0.000    0.000    0.003    0.000 indexing.py:1327(__getitem__)
+       53    0.000    0.000    0.003    0.000 frame.py:4283(__getitem__)
+       35    0.000    0.000    0.003    0.000 frame.py:4871(_set_item)
+    10000    0.001    0.000    0.002    0.000 __init__.py:442(_make)
+       74    0.000    0.000    0.002    0.000 blocks.py:1054(take_nd)
+    92/84    0.000    0.000    0.002    0.000 take.py:60(take_nd)
+    10000    0.002    0.000    0.002    0.000 features.py:69(<lambda>)
+       84    0.002    0.000    0.002    0.000 take.py:130(_take_nd_ndarray)
+        7    0.000    0.000    0.002    0.000 managers.py:1069(take)
+
+

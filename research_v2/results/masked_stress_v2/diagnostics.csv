@@ -1,0 +1,5 @@
+horizon,requests,common_served,minimum_gap,median_gap,maximum_gap,hidden_observations
+Natural,500,500,1,1.0,3,0
+7,500,500,7,7.0,21,1501
+30,500,500,30,31.0,44,7230
+90,500,500,90,90.0,104,21377

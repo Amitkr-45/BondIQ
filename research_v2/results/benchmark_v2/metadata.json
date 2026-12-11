@@ -1,0 +1,21 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "scikit_learn": "1.9.1",
+  "reference_rows": 336653,
+  "historical_rows": 1308121,
+  "reference_bonds": 500,
+  "target_bonds": 2000,
+  "repetitions": 7,
+  "full_workload_repetitions": 3,
+  "full_workload_chunk_size": 50000,
+  "seed": 42,
+  "process_peak_rss_mib": 1375.359375,
+  "v1_artifact_bytes": 165231,
+  "v2_artifact_bytes": 88394,
+  "reserved_holdout_evaluated": false,
+  "elapsed_seconds": 29.366377542028204
+}

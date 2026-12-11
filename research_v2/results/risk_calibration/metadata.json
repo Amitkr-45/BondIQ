@@ -1,0 +1,44 @@
+{
+  "alpha": 0.1,
+  "window": 20,
+  "min_periods": 5,
+  "min_bonds": 5,
+  "historical_risk_normalizer": 0.003682941417581261,
+  "gate_days": 4,
+  "gap_power": 0.35,
+  "market_clip": [
+    0.5,
+    2.5
+  ],
+  "instrument_clip": [
+    0.5,
+    2.0
+  ],
+  "calibration_rows": 40704,
+  "research_served_rows": 644542,
+  "quantiles": {
+    "DurationConvexity": {
+      "Global": 0.8275985717773438,
+      "SqrtGap": 0.6347660662063828,
+      "MarketSqrt": 0.9765323779699392,
+      "MarketPower": 1.035797119140625,
+      "InstrumentRisk": 1.3188356320063044
+    },
+    "FinancialHybrid": {
+      "Global": 0.789108032764247,
+      "SqrtGap": 0.6023514176837921,
+      "MarketSqrt": 0.9264505312214226,
+      "MarketPower": 0.9906949799759559,
+      "InstrumentRisk": 1.2259388344006181
+    },
+    "GatedHybrid": {
+      "Global": 0.8078994750976562,
+      "SqrtGap": 0.625,
+      "MarketSqrt": 0.9616682884371686,
+      "MarketPower": 1.0166015625,
+      "InstrumentRisk": 1.2912240669445938
+    }
+  },
+  "reserved_holdout_evaluated": false,
+  "elapsed_seconds": 1.129124250030145
+}

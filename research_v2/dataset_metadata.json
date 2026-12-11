@@ -1,0 +1,62 @@
+{
+  "source_revision": "a287eef0d09d12bd37d9d176fb9e39d6389b6e8a",
+  "source_sha256": "1972c1be8c717b1234412175ea90cbfb5e7c1d01375e0956585e5cc4568beb29",
+  "partition_manifest_sha256": "5602a58a572a348f7b346dfb03f09f2beea6d3c1ea78f033eb294ad4398a5b57",
+  "holdout_status": "reserved_not_evaluated",
+  "partitions": {
+    "recent_research": {
+      "file": "recent_research.parquet",
+      "bonds": 2000,
+      "source_rows": 1308121,
+      "valid_rows": 1308121,
+      "filtered_rows": 0,
+      "eligible_evaluation_rows": 644667,
+      "eligible_evaluation_bonds": 2000,
+      "gap_counts": {
+        "7": 25473,
+        "14": 9734,
+        "30": 3850,
+        "60": 1812,
+        "90": 1121
+      },
+      "sha256": "b1e6c8ef0be51338d5dc3d3a81713a0c9b372e29f38fc1ca05ccca72d05cb287",
+      "size_bytes": 40946570
+    },
+    "historical_research": {
+      "file": "historical_research.parquet",
+      "bonds": 1000,
+      "source_rows": 345599,
+      "valid_rows": 345599,
+      "filtered_rows": 0,
+      "eligible_evaluation_rows": 0,
+      "eligible_evaluation_bonds": 0,
+      "gap_counts": {
+        "7": 0,
+        "14": 0,
+        "30": 0,
+        "60": 0,
+        "90": 0
+      },
+      "sha256": "2007d5dbba4b3400a500ef685859266e692b304a984e427024ae053133346b24",
+      "size_bytes": 10655928
+    },
+    "reserved_holdout": {
+      "file": "reserved_holdout.parquet",
+      "bonds": 1000,
+      "source_rows": 590892,
+      "valid_rows": 590892,
+      "filtered_rows": 0,
+      "eligible_evaluation_rows": 311766,
+      "eligible_evaluation_bonds": 1000,
+      "gap_counts": {
+        "7": 13891,
+        "14": 5322,
+        "30": 2077,
+        "60": 933,
+        "90": 543
+      },
+      "sha256": "59917c1587ed58f8fbdabb89313705a438fdf08e853b6cc2597bd1a6fed9f2a4",
+      "size_bytes": 18514557
+    }
+  }
+}

@@ -1,0 +1,33 @@
+         93333 function calls (92143 primitive calls) in 0.078 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1019 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    0.078    0.078 inference_v2.py:82(value)
+        1    0.000    0.000    0.061    0.061 features.py:165(features)
+        1    0.000    0.000    0.044    0.044 merge.py:646(merge_asof)
+        1    0.000    0.000    0.043    0.043 merge.py:2386(get_result)
+        1    0.000    0.000    0.041    0.041 merge.py:1425(_get_join_info)
+        1    0.004    0.004    0.041    0.041 merge.py:2662(_get_join_indexers)
+        1    0.036    0.036    0.037    0.037 merge.py:2873(_factorize_keys)
+    70/34    0.000    0.000    0.006    0.000 frame.py:4540(__setitem__)
+        1    0.000    0.000    0.005    0.005 financial.py:387(predict_gated)
+        1    0.000    0.000    0.005    0.005 features.py:63(_validate_identifiers)
+        1    0.000    0.000    0.005    0.005 series.py:5021(map)
+        2    0.000    0.000    0.005    0.002 base.py:1052(_map_values)
+        1    0.000    0.000    0.005    0.005 base.py:2986(map)
+        1    0.000    0.000    0.005    0.005 gradient_boosting.py:1695(predict)
+        1    0.000    0.000    0.005    0.005 financial.py:193(augment)
+        1    0.000    0.000    0.004    0.004 gradient_boosting.py:1180(_raw_predict)
+       68    0.000    0.000    0.004    0.000 frame.py:4871(_set_item)
+       96    0.000    0.000    0.004    0.000 frame.py:4283(__getitem__)
+        2    0.001    0.001    0.004    0.002 algorithms.py:1929(map_array)
+        1    0.000    0.000    0.004    0.004 gradient_boosting.py:1220(_predict_iterations)
+      100    0.003    0.000    0.003    0.000 predictor.py:49(predict)
+       14    0.000    0.000    0.003    0.000 managers.py:817(reindex_indexer)
+       22    0.000    0.000    0.003    0.000 fromnumeric.py:48(_wrapfunc)
+        5    0.000    0.000    0.003    0.001 fromnumeric.py:1421(searchsorted)
+        5    0.003    0.001    0.003    0.001 {method 'searchsorted' of 'numpy.ndarray' objects}
+
+
