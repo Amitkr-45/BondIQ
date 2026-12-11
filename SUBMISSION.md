@@ -50,6 +50,8 @@ The CC BY 4.0 OSBAP dataset supplies a 500-bond reference panel and disjoint his
 
 Training uses 303,800 pre-2018 requests; calibration uses 40,704 requests from 2018-2021. Model selection uses recent research data. Final evaluation follows a committed scientific freeze.
 
+The original V1 holdout informed V2 development. Independent V2 evidence uses a fresh, disjoint 1,000-bond holdout. Gaps of at least 30 days constitute approximately 0.67% of requests, motivating stratified evaluation.
+
 On 311,716 served holdout requests, V2 MAE is 0.47179 versus persistence 0.50330 and V1 0.48553.
 
 For gaps >=30 days, MAE decreases 30.54% versus persistence and 18.63% versus V1. Winkler score decreases 26.74% versus V1.
@@ -72,7 +74,7 @@ A 10x workload increase from 10,000 to 100,000 requests increases V2 total laten
 
 Persistent per-instrument predecessor indices and columnar serialization are proposed remedies.
 
-Linux ARM64 cached Docker build plus offline demonstration takes 23.513 seconds. All 141 tests pass.
+Linux ARM64 uncached Docker build plus offline demonstration takes 71.027 seconds; AMD64 cross-architecture execution takes 121.321 seconds including build. All 141 tests pass on both architectures.
 
 ## 7. Trade-Offs and Limitations
 
@@ -82,7 +84,7 @@ Observed prices approximate latent fair value; trading gaps approximate illiquid
 
 ## 8. AI Assistance Audit
 
-ChatGPT assisted with design, implementation, debugging and documentation.
+ChatGPT assisted with design, implementation, debugging and documentation. Claude contributed methodological criticism and external technical review.
 
 An AI-generated batch interval implementation originally raised an exception when one request overflowed. An adversarial test exposed this defect. Per-request finite-bound validation and isolated abstention corrected it.
 

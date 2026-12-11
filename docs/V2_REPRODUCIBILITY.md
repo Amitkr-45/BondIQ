@@ -19,8 +19,29 @@ Observed cached build: 14.960 seconds.
 Observed offline runtime: 8.553 seconds.
 141 tests passed inside Linux ARM64 Docker.
 
-The successful build reused dependency layers. Fresh V2 build
-timing and independent x86-64 testing remain unverified.
+The initial successful build reused dependency layers.
+
+Additional validation:
+
+    docker build --no-cache -t bondiq:v2-clean .
+    docker run --rm --network none bondiq:v2-clean
+
+ARM64 uncached build: 62.520 seconds.
+ARM64 offline execution: 8.507 seconds.
+Combined: 71.027 seconds.
+
+    docker build --platform linux/amd64 -t bondiq:v2-amd64 .
+    docker run --platform linux/amd64 --rm --network none bondiq:v2-amd64
+
+AMD64 build: 101.430 seconds.
+AMD64 offline execution: 19.891 seconds.
+Combined: 121.321 seconds.
+
+All 141 tests passed on both architectures.
+
+AMD64 compatibility was validated on an Apple Silicon host.
+These timings are not native x86-64 performance benchmarks.
+The ARM64 uncached build reused the available base image.
 
 ## 3. Reproduce final holdout evaluation
 
@@ -171,3 +192,23 @@ holdout evaluation.
 No model fitting or calibration occurred after the freeze.
 
 Only load trusted Joblib artifacts.
+
+## 7. Evolution from V1 to V2
+
+The original V1 holdout results informed subsequent V2
+research. In particular, weaker extreme-staleness
+performance motivated improved financial modelling and
+uncertainty calibration.
+
+The original V1 holdout is therefore not treated as
+independent validation evidence for V2.
+
+A fresh 1,000-bond holdout, disjoint from the original
+800 V1 instruments and expanded research populations,
+was reserved for final V2 evaluation.
+
+The V2 candidate and evaluation protocol were committed
+before examining this new holdout's prediction errors.
+
+No model selection, fitting or recalibration was performed
+using its outcomes.

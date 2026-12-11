@@ -2,6 +2,9 @@
 
 ## Tools Used
 
+- Claude: external technical review, methodological
+  criticism and reported independent validation.
+
 - ChatGPT: problem analysis, architecture suggestions,
   Python implementation assistance, mathematical
   explanations and experimental review.
@@ -208,3 +211,27 @@ network-disabled Linux ARM64 Docker.
 V2-specific tests retain numerical overflow isolation,
 temporal perturbation invariance, financial fallback and
 invalid ML correction checks.
+
+## Entry 010: External AI review using Claude
+
+Claude was used for independent technical review,
+methodological criticism and reported external validation.
+
+Its feedback included bond-clustered bootstrap analysis,
+holdout independence, fresh-build reproducibility,
+submission commit identification and technical defense.
+
+Claude reported 141 passing tests on x86-64 Linux
+using Python 3.12.3 and the pinned dependencies,
+without Docker.
+
+It also reported matching model and holdout fingerprints
+and consistency between the submission report and
+preserved evaluation metrics.
+
+Its review identified the need to disclose the influence
+of V1 holdout results on V2 development and distinguish
+cached Docker timing from an uncached build.
+
+External validation results are reported separately from
+the author's locally executed experiments.

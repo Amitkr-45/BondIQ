@@ -71,8 +71,17 @@ Measured Linux ARM64 results:
 The initial build requires access to the base image and Python
 dependencies. Runtime requires no external network services.
 
-Fresh V2 build timing and independent x86-64 validation have
-not been established.
+Additional cross-platform validation:
+
+| Platform | Build | Offline demonstration | Tests |
+|---|---:|---:|---:|
+| Linux ARM64, uncached | 62.520 s | 8.507 s | 141 passed |
+| Linux AMD64, Apple Silicon host | 101.430 s | 19.891 s | 141 passed |
+
+The ARM64 uncached build reinstalls dependencies but reuses
+the available base image. AMD64 execution validates
+compatibility through cross-architecture execution, not
+native x86-64 performance.
 
 ### Local execution
 
@@ -289,8 +298,15 @@ V2 calibration: 40,704 requests during 2018-2021.
 
 Recent research and final evaluation: 2022-2025.
 
-The final holdout was excluded from training, calibration,
+The original V1 holdout informed V2 development and is
+therefore not independent validation evidence for V2.
+
+The fresh V2 holdout was excluded from training, calibration,
 reference construction and model selection.
+
+Only 0.67% of final requests have observation gaps of at
+least 30 days, motivating separate staleness-stratified
+evaluation.
 
 The candidate and evaluation protocol were committed before
 final holdout performance was examined.
