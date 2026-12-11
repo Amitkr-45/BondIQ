@@ -69,3 +69,52 @@ chronologically and exporting to Parquet.
   underlying fair value.
 
 No claim of validation on Indian corporate bonds is made.
+
+## BondIQ V2 expanded dataset
+
+The expanded research used the pinned upstream revision:
+
+a287eef0d09d12bd37d9d176fb9e39d6389b6e8a
+
+Source SHA-256:
+
+1972c1be8c717b1234412175ea90cbfb5e7c1d01375e0956585e5cc4568beb29
+
+Partition seed: 20261211.
+
+All expanded instrument populations exclude the original
+500 reference bonds and 300 V1 holdout bonds.
+
+| Population | Instruments | Rows |
+|---|---:|---:|
+| Historical research | 1,000 | 345,599 |
+| Recent research | 2,000 | 1,308,121 |
+| Final holdout | 1,000 | 590,892 |
+
+Exact partition identifiers and extraction metadata:
+
+- research_v2/partition_manifest.json
+- research_v2/dataset_metadata.json
+
+The source panel was subsetted by instrument, filtered for
+valid prices, restricted to the selected 13 columns, sorted,
+and exported to Parquet.
+
+### Bundled V2 final evaluation data
+
+Filename:
+
+evaluation/v2_holdout_bonds.parquet
+
+SHA-256:
+
+59917c1587ed58f8fbdabb89313705a438fdf08e853b6cc2597bd1a6fed9f2a4
+
+The final evaluation data was excluded from fitting,
+calibration and model selection.
+
+The same CC BY 4.0 source attribution applies to this
+modified dataset.
+
+This is historical US corporate bond data. No validation
+on Indian corporate bonds or other asset classes is claimed.

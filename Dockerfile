@@ -22,4 +22,4 @@ COPY data/bond_sample.parquet data/bond_sample.parquet
 COPY data/sample_requests.csv data/sample_requests.csv
 COPY data/README.md data/README.md
 
-CMD ["bash", "scripts/run_demo.sh"]
+CMD ["bash", "scripts/run_demo_v2.sh"]

@@ -14,3 +14,5 @@ experiments/
 docs/
 data/holdout_bonds.parquet
 data/evaluation/
+
+research_v2/

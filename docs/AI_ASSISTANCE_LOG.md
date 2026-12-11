@@ -135,3 +135,76 @@ After correction:
 
 The defect and correction were verified on the
 candidate's local machine before holdout evaluation.
+
+## Entry 006: Adaptive financial sensitivity
+
+AI-assisted hypothesis:
+Instrument-specific rolling beta adjustment might improve
+the common-yield duration-convexity estimator.
+
+Observed result:
+Adaptive beta worsened overall research MAE from 0.44894
+to 0.45057 and >=30-day MAE from 1.98980 to 2.08151.
+
+Decision:
+Reject adaptive beta. Preserve the negative experimental
+results instead of including unnecessary model complexity.
+
+Evidence:
+research_v2/results/adaptive_sensitivity/
+
+## Entry 007: Unconditional residual machine learning
+
+AI-assisted hypothesis:
+Residual boosting would improve the structural financial
+estimator across all requests.
+
+Observed result:
+Unconditional FinancialHybrid improved RMSE but worsened
+overall MAE relative to DurationConvexity.
+
+Development results showed better residual learning
+performance for longer observation gaps.
+
+Correction:
+Gate residual ML at gaps of at least four days.
+
+Verification:
+The selected GatedHybrid achieved 0.44770 research MAE
+and was independently evaluated after the scientific freeze.
+
+The gating threshold is a development-selected configuration,
+not a theoretically optimal universal threshold.
+
+## Entry 008: Market and instrument risk calibration
+
+AI-assisted proposal:
+Compare global, square-root gap, market-adjusted and
+instrument-specific uncertainty scales.
+
+Observed trade-off:
+InstrumentRisk improved long-gap interval efficiency but
+produced conservative overall research coverage.
+
+Decision:
+Preserve the conservative calibration and report both
+served-request and all-request coverage.
+
+No tuning was performed after final holdout evaluation.
+
+## Entry 009: V2 verification
+
+Financial module parity passed across 40,704 calibration
+requests and 644,542 served research requests.
+
+The complete V2 inference pipeline reproduced predictions
+across 644,667 research requests, including 125 abstentions.
+
+Maximum observed served point-prediction difference: 0.0.
+
+The complete 141-test suite passed both locally and inside
+network-disabled Linux ARM64 Docker.
+
+V2-specific tests retain numerical overflow isolation,
+temporal perturbation invariance, financial fallback and
+invalid ML correction checks.

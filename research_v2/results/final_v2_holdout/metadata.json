@@ -1,0 +1,23 @@
+{
+  "frozen_commit": "0b3d0aecae8dc9253d4744e742e06ebd21e13bf7",
+  "v1_artifact_sha256": "65d20783df5812f670aa1a136ba73478c2b41b7224693a2d79c030192706e42e",
+  "v2_artifact_sha256": "0311be4a57f3b32e7abb8f3e21242557c7027d6390507556aa6006c1a7889d30",
+  "reference_sha256": "51bc8ae000a8a91748e7cefdb87681b65cf02943ecd78eda3305d2fc56c62fc6",
+  "holdout_sha256": "59917c1587ed58f8fbdabb89313705a438fdf08e853b6cc2597bd1a6fed9f2a4",
+  "holdout_bonds": 1000,
+  "holdout_historical_rows": 590892,
+  "requests": 311766,
+  "common_served": 311716,
+  "alpha": 0.1,
+  "bootstrap_seed": 20261211,
+  "bootstrap_repetitions": 2000,
+  "training_performed": false,
+  "recalibration_performed": false,
+  "holdout_evaluated": true,
+  "model_execution_seconds": {
+    "Persistence": 1.1813261660281569,
+    "BondIQ_V1": 1.1641597909620032,
+    "BondIQ_V2": 0.8087111250497401
+  },
+  "elapsed_seconds": 4.672209999989718
+}

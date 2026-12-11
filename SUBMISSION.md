@@ -1,150 +1,91 @@
 # Problem 2 — Illiquid Asset Valuation & Uncertainty Calibration
 
-**Project:** BondIQ
+**Project:** BondIQ 2.0
 
-**Candidate Name:** Amit Kumar
+**Candidate:** Amit Kumar
 
-**Institution & Roll Identifier:** IIT Delhi | 2010CS10266
+**Institution and Roll Identifier:** IIT Delhi | 2010CS10266
 
-**GitHub Repository Link:** https://github.com/Amitkr-45/BondIQ
+**Repository:** https://github.com/Amitkr-45/BondIQ
 
-**Target Commit Hash:** 098ce65cc2e387cba73e87099c8d00e6714ed48b
-(pre-holdout implementation freeze; final submission SHA supplied separately)
+**Target implementation commit:** 0b3d0aecae8dc9253d4744e742e06ebd21e13bf7
+
+Scientific freeze; final packaging commit supplied separately.
 
 ## 1. Problem Definition
 
-Infrequently traded bonds lack reliable contemporaneous prices.
-Carrying forward the last observed price ignores intervening
-market movements, while constant-width uncertainty intervals
-can underestimate risk as information becomes stale.
+Illiquid bonds lack reliable contemporaneous prices. Persistence ignores intervening market movements, while constant-width intervals ignore staleness-dependent uncertainty.
 
-BondIQ estimates historical corporate bond clean prices and
-provides empirically evaluated uncertainty intervals, reliability
-warnings, and explicit abstention.
+BondIQ estimates historical corporate bond clean prices with empirically calibrated prediction intervals, reliability warnings and explicit abstention.
 
-## 2. Solution Approach and Use Case
+## 2. Solution and Use Case
 
-A user supplies a bond identifier and valuation date. BondIQ
-retrieves strictly earlier observations, constructs historical
-and market features, estimates the price, constructs its
-uncertainty interval, and validates the result.
+Given a bond identifier and valuation date, BondIQ retrieves strictly earlier observations and estimates price using financial sensitivity modelling and selective machine learning.
 
-Four estimators are supported: persistence, historical gradient
-boosting, market-adjusted persistence, and market-aware gradient
-boosting.
+The CLI supports individual and portfolio requests. JSON responses include estimates, nominal 90% intervals, previous observation dates, financial diagnostics, uncertainty multipliers and reliability status.
 
-Market-adjusted persistence was selected before final evaluation
-because its stale-bond accuracy and interpretability outweighed
-the ML alternative's small aggregate development advantages.
+## 3. Architecture and Mathematical Approach
 
-## 3. User Interface Design
+Ordered as-of joins retrieve historical predecessors. Median consecutive-session reference-bond price and yield changes estimate market movements. Prefix sums and binary search aggregate intervening sessions.
 
-A CLI supports single and CSV-batch requests. JSON responses
-include the estimate, nominal 90% prediction interval, previous
-price, staleness, market adjustment, status, and warnings.
+For previous price P, modified duration D, convexity C and cumulative yield movement dy, the structural approximation is P(1-D*dy+0.5*C*dy^2). Invalid financial inputs trigger duration-only or market-persistence fallback.
 
-Statuses are OK, WARNING, and ABSTAIN. Abstentions return null
-prices rather than fabricated estimates.
+Histogram gradient boosting learns residual errors using 20 features. ML correction activates only for observation gaps of at least four days.
 
-## 4. System Architecture and Technical Approach
+Uncertainty scale a(x)=g^0.35*m*b combines calendar-day staleness g, trailing market risk m and instrument sensitivity b. Market and instrument multipliers are clipped to bounded ranges.
 
-Pandas ordered as-of joins implement strict historical predecessor
-lookup. Median consecutive-session reference-bond log-price
-changes estimate intervening market movement.
+Normalized calibration scores are absolute residuals divided by a(x). The corrected conformal rank is ceil((n+1)(1-alpha)). Intervals use prediction +/- q*a(x), with frozen q=1.2912240669 and non-negative lower bounds.
 
-The default estimator is P_hat = P_s * exp(R), where P_s is
-the last observed price and R is cumulative intervening market
-movement. Prefix sums and binary search support efficient range
-aggregation.
+## 4. Invariants, Concurrency and Edge Cases
 
-Histogram gradient boosting provides residual-price estimators
-using 12 historical or 16 augmented features.
+Served outputs require strictly earlier observations, finite estimates and ordered non-negative intervals. Missing history, unsupported dates, gaps above 365 days and invalid numerical results cause abstention.
 
-For staleness g, normalized calibration scores are absolute
-prediction errors divided by sqrt(g). The conformal quantile
-uses rank ceil((n+1)(1-alpha)). Intervals are P_hat +/- q*sqrt(g),
-with separately fitted quantiles for each estimator.
+The 141-test suite covers financial formulas, gating boundaries, temporal perturbation invariance, fallbacks, overflow isolation, request ordering, fingerprint checks, JSON serialization and 32 concurrent calls across four threads.
 
-Square-root scaling addresses staleness-dependent uncertainty
-without requiring an additional learned error-scale model.
+End-to-end parity passed for 644,667 research requests with zero observed maximum served point-prediction difference.
 
-## 5. Invariants, Concurrency and Edge Conditions
+## 5. Empirical Evaluation
 
-Served valuations satisfy strict temporal ordering, finite
-outputs, non-negative lower bounds, and ordered interval
-endpoints. Missing history, unsupported dates, staleness above
-365 days, and invalid numerical outputs trigger abstention.
+The CC BY 4.0 OSBAP dataset supplies a 500-bond reference panel and disjoint historical, research and holdout populations of 1,000, 2,000 and 1,000 bonds respectively.
 
-The 100-test suite covers temporal exclusion, batch ordering,
-missing data, calibration ranks, fingerprint validation,
-numerical overflow isolation, and limited four-thread read-only
-inference consistency.
+Training uses 303,800 pre-2018 requests; calibration uses 40,704 requests from 2018-2021. Model selection uses recent research data. Final evaluation follows a committed scientific freeze.
 
-Feature parity passed across 5,378,448 values. All 386,516
-raw prediction comparisons matched exactly.
+On 311,716 served holdout requests, V2 MAE is 0.47179 versus persistence 0.50330 and V1 0.48553.
 
-## 6. Empirical Benchmarks and Performance Metrics
+For gaps >=30 days, MAE decreases 30.54% versus persistence and 18.63% versus V1. Winkler score decreases 26.74% versus V1.
 
-The CC BY 4.0 Open Source Bond Asset Pricing sample contains
-336,653 observations from 500 US corporate bonds. Training
-uses 2002-2017, calibration 2018-2021, and development
-evaluation 2022-2025.
+For gaps >=90 days, intervals are 45.85% narrower than V1, with 92.90% empirical served coverage and 31.18% lower Winkler score.
 
-The frozen bond-disjoint holdout contains 32,638 eligible
-observations from 74 unseen bond identifiers with prior history.
+The primary >=30-day paired bond-bootstrap MAE difference is -0.40881, with 95% interval [-0.51979,-0.30176], using 2,000 repetitions.
 
-On 32,634 served requests, default MAE was 0.41773 versus
-0.43739 for persistence. Overall empirical coverage was 92.84%.
+A matched 500-bond masking experiment reduces 90-day interval width by 42.21% and Winkler score by 29.09% versus V1.
 
-For gaps >=30 days, MAE decreased 24.69%. Adaptive coverage
-improved from 35.16% to 94.53%, and Winkler score decreased
-from 30.0080 to 15.7152.
+## 6. Performance and Scalability
 
-Four requests abstained. For >=90-day gaps, MAE worsened
-3.81% across 15 served observations.
+Environment: Apple ARM64, 10 logical CPUs, Python 3.11.9, NumPy 2.4.6, pandas 3.1.2, scikit-learn 1.9.1.
 
-A 100-bond artificial masking experiment reduced 90-day
-MAE by 33.88% relative to persistence, but produced
-conservative 99% coverage.
+Seven-repetition median 100,000-request inference latency decreases from 343.16 ms to 169.65 ms: 2.02x speedup. Including compact JSON serialization, latency decreases 27.18%.
 
-Environment: Apple ARM64, 10 logical CPUs, macOS, Python
-3.11.9, NumPy 2.4.6, pandas 3.1.2, scikit-learn 1.9.1.
+Sustained chunked throughput is 448,709 requests/s. Small batches are slightly slower than V1.
 
-Median warm latency including JSON: 14.37 ms for one
-request and 148.36 ms for 10,000 requests, equivalent to
-67,406 requests/s. Process lifetime peak RSS: 538.53 MiB.
+A 10x workload increase from 10,000 to 100,000 requests increases V2 total latency 4.31x. Historical joins dominate profiled inference; serialization accounts for approximately half of large-batch total latency.
 
-Linux ARM64 Docker build plus offline demonstration:
-88.14 seconds; all 100 tests passed.
+Persistent per-instrument predecessor indices and columnar serialization are proposed remedies.
 
-## 7. Trade-Off Analysis and Scalability Limits
+Linux ARM64 cached Docker build plus offline demonstration takes 23.513 seconds. All 141 tests pass.
 
-Increasing batch size from 1,000 to 10,000 increased default
-runtime 5.31x. JSON serialization accounts for approximately
-73% of large-batch component timings.
+## 7. Trade-Offs and Limitations
 
-Proposed remediation includes eliminating redundant JSON
-conversions, caching prefix sums, persistent historical indices,
-partitioned storage, and bounded-memory batch processing.
+Overall coverage is conservative at 94.77%, with 10.32% wider intervals than V1. All models abstain on 50 requests. For gaps >=90 days, coverage including abstentions is only 84.35%.
 
-The limited historical sample, trading-gap liquidity proxy,
-unobserved fair values, and financial dependence restrict
-generalization. Conformal exchangeability cannot be assumed;
-coverage is evaluated empirically. Cold-start instruments
-without price history remain unsupported.
+Observed prices approximate latent fair value; trading gaps approximate illiquidity. Issuer dependence, shared shocks and nonstationarity limit bootstrap and conformal guarantees. Cold-start and live-market valuation remain unsupported.
 
-## 8. AI Assistance Audit Log
+## 8. AI Assistance Audit
 
-ChatGPT assisted with mathematical design, implementation,
-tests, debugging, and documentation.
+ChatGPT assisted with design, implementation, debugging and documentation.
 
-Its original batch interval logic raised an exception when
-one finite-input calculation overflowed. An adversarial
-test reproduced the failure.
+An AI-generated batch interval implementation originally raised an exception when one request overflowed. An adversarial test exposed this defect. Per-request finite-bound validation and isolated abstention corrected it.
 
-Per-request finite-bound validation and isolated abstention
-corrected the defect. All 100 tests subsequently passed,
-with unchanged prediction parity.
+Regression tests and prediction parity verified the correction. V2 retains explicit overflow-isolation tests.
 
-Additional decisions and verification evidence appear in
-docs/AI_ASSISTANCE_LOG.md.
+The detailed audit and rejected modelling alternatives are preserved in docs/AI_ASSISTANCE_LOG.md.

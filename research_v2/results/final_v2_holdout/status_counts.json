@@ -1,0 +1,50 @@
+{
+  "Persistence": {
+    "statuses": {
+      "WARNING": 2378,
+      "OK": 309338,
+      "ABSTAIN": 50
+    },
+    "warnings": {
+      "STALE_PRICE": 2077,
+      "EXTREME_STALENESS": 543,
+      "LOW_MARKET_COVERAGE": 351,
+      "STALENESS_LIMIT_EXCEEDED": 50
+    },
+    "methods": {}
+  },
+  "BondIQ_V1": {
+    "statuses": {
+      "WARNING": 2378,
+      "OK": 309338,
+      "ABSTAIN": 50
+    },
+    "warnings": {
+      "STALE_PRICE": 2077,
+      "EXTREME_STALENESS": 543,
+      "LOW_MARKET_COVERAGE": 351,
+      "STALENESS_LIMIT_EXCEEDED": 50
+    },
+    "methods": {}
+  },
+  "BondIQ_V2": {
+    "statuses": {
+      "WARNING": 2378,
+      "OK": 309338,
+      "ABSTAIN": 50
+    },
+    "warnings": {
+      "STALE_PRICE": 2077,
+      "EXTREME_STALENESS": 543,
+      "LOW_MARKET_COVERAGE": 351,
+      "YIELD_FACTOR_FALLBACK": 351,
+      "STALENESS_LIMIT_EXCEEDED": 50
+    },
+    "methods": {
+      "FinancialHybrid": 46124,
+      "DurationConvexity": 18611,
+      "MarketPersistence": 246981,
+      "NONE": 50
+    }
+  }
+}
